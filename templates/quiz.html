@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Ujian - Python Pro Quiz{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Halo, {{ current_user.name }}</p>
+    <h1>Ujian Python Pro</h1>
+    <p>Pilih jawaban terbaik untuk setiap pertanyaan, lalu kirim untuk melihat skor.</p>
+</section>
+
+<form class="quiz-form" method="post">
+    {% for question in questions %}
+        <fieldset class="question-card">
+            <legend>
+                <span>{{ loop.index }}</span>
+                {{ question.question_text }}
+            </legend>
+            <p class="topic">{{ question.topic }}</p>
+            <label><input type="radio" name="question_{{ question.id }}" value="A" required> A. {{ question.option_a }}</label>
+            <label><input type="radio" name="question_{{ question.id }}" value="B"> B. {{ question.option_b }}</label>
+            <label><input type="radio" name="question_{{ question.id }}" value="C"> C. {{ question.option_c }}</label>
+            <label><input type="radio" name="question_{{ question.id }}" value="D"> D. {{ question.option_d }}</label>
+        </fieldset>
+    {% endfor %}
+    <button class="primary-action" type="submit">Kirim Jawaban</button>
+</form>
+{% endblock %}

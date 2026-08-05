@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Deteksi Gambar - Python Pro Quiz{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Computer Vision</p>
+    <h1>Deteksi atau klasifikasi gambar</h1>
+    <p>Unggah gambar untuk mendapatkan label prediksi dan confidence score.</p>
+</section>
+
+<section class="grid two-columns">
+    <form class="panel upload-form" method="post" enctype="multipart/form-data">
+        <label for="image">Pilih gambar</label>
+        <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp" required>
+        <button type="submit">Klasifikasikan</button>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </form>
+
+    <article class="panel">
+        <h2>Hasil</h2>
+        {% if detection %}
+            <img class="preview" src="{{ url_for('static', filename='uploads/' ~ detection.filename) }}" alt="Gambar yang diunggah">
+            <p><strong>Label:</strong> {{ detection.predicted_label }}</p>
+            <p><strong>Confidence:</strong> {{ "%.2f"|format(detection.confidence_score) }}%</p>
+            <p class="muted">Hasil ini sudah disimpan ke database.</p>
+        {% else %}
+            <p>Hasil klasifikasi akan muncul di sini setelah gambar dikirim.</p>
+        {% endif %}
+    </article>
+</section>
+
+<section class="panel full-width">
+    <h2>Riwayat deteksi terbaru</h2>
+    {% if history %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gambar</th>
+                        <th>Label</th>
+                        <th>Confidence</th>
+                        <th>Waktu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                        <tr>
+                            <td>{{ item.filename }}</td>
+                            <td>{{ item.predicted_label }}</td>
+                            <td>{{ "%.2f"|format(item.confidence_score) }}%</td>
+                            <td>{{ item.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Belum ada riwayat deteksi.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda - Python Pro Quiz{% endblock %}
+
+{% block content %}
+<section class="intro">
+    <div>
+        <p class="eyebrow">Test Tutor Pro Python 2026</p>
+        <h1>Ujian Python Pro dengan database dan klasifikasi gambar</h1>
+        <p>
+            Aplikasi ini mencakup Discord.py, Flask, Flask-SQLAlchemy, Computer Vision,
+            BeautifulSoup, dan NLTK dalam satu proyek web.
+        </p>
+    </div>
+    <form class="name-form" method="post">
+        <label for="name">Nama peserta</label>
+        <input id="name" name="name" type="text" placeholder="Masukkan nama" value="{{ current_user.name if current_user else '' }}" required>
+        <button type="submit">Mulai Ujian</button>
+    </form>
+</section>
+
+<section class="grid two-columns">
+    <article class="panel">
+        <h2>Fitur wajib</h2>
+        <ul class="check-list">
+            <li>Ujian minimal 5 pertanyaan dan mencakup semua topik.</li>
+            <li>Database relasional dengan Flask-SQLAlchemy.</li>
+            <li>Skor terakhir, skor tertinggi pengguna, dan skor tertinggi global.</li>
+            <li>Halaman upload dan klasifikasi gambar.</li>
+        </ul>
+    </article>
+
+    <article class="panel">
+        <h2>Hasil terbaru</h2>
+        {% if recent_results %}
+            <ol class="compact-list">
+                {% for item in recent_results %}
+                    <li>{{ item.user.name }} mendapatkan {{ item.score }}/{{ item.total_questions }}</li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p>Belum ada hasil ujian.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard - Python Pro Quiz{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Papan peringkat</p>
+    <h1>Leaderboard dan riwayat deteksi</h1>
+    <p>Data pada halaman ini diambil dari database relasional.</p>
+</section>
+
+<section class="grid two-columns">
+    <article class="panel">
+        <h2>Top skor ujian</h2>
+        {% if results %}
+            <ol class="leader-list">
+                {% for result in results %}
+                    <li>
+                        <span>{{ result.user.name }}</span>
+                        <strong>{{ result.score }}/{{ result.total_questions }}</strong>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p>Belum ada skor.</p>
+        {% endif %}
+    </article>
+
+    <article class="panel">
+        <h2>Deteksi terbaru</h2>
+        {% if detections %}
+            <ul class="compact-list">
+                {% for item in detections %}
+                    <li>{{ item.predicted_label }} - {{ "%.2f"|format(item.confidence_score) }}%</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Belum ada hasil deteksi.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

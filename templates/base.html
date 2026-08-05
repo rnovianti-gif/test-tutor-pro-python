@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Python Pro Quiz{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}">Python Pro Quiz</a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+            <a href="{{ url_for('quiz') }}">Ujian</a>
+            <a href="{{ url_for('detect') }}">Deteksi Gambar</a>
+            <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        </nav>
+        <section class="scoreboard" aria-label="Papan skor">
+            <span>Global: {{ global_high_score }}</span>
+            <span>Saya: {{ current_user_high_score }}</span>
+        </section>
+    </header>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        Dibuat oleh Rere Novianti - Test Tutor Pro Python 2026
+    </footer>
+</body>
+</html>

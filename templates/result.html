@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil Ujian - Python Pro Quiz{% endblock %}
+
+{% block content %}
+<section class="result-box">
+    <p class="eyebrow">Hasil ujian</p>
+    <h1>{{ result.score }} / {{ result.total_questions }}</h1>
+    <p>Skor terakhir {{ result.user.name }} sudah tersimpan ke database.</p>
+    <div class="actions">
+        <a class="button" href="{{ url_for('quiz') }}">Ulangi Ujian</a>
+        <a class="button secondary" href="{{ url_for('leaderboard') }}">Lihat Leaderboard</a>
+    </div>
+</section>
+{% endblock %}
